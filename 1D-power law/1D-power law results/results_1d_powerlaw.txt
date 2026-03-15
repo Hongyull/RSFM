@@ -1,0 +1,199 @@
+============================================================
+  VAR Memory Test — AMZN  (bin = 1.0s)
+  Selected lag order : 7
+  AIC                : -59.84
+  If lag > 0 → market-order arrivals have memory (consistent with Hawkes).
+============================================================
+
+
+  ── Hawkes Process Fit (AMZN) ──
+
+──────────────────────────────────────────────────
+  Hawkes fit — AMZN price changes (power-law kernel)
+  μ (baseline)      = 0.25988  events/sec
+  α (scale)         = 0.03414
+  c (shift)         = 0.00010
+  p (power)         = 1.15172
+  Branching ratio   = 0.9101
+  → ~91.0% of events are triggered by previous events.
+──────────────────────────────────────────────────
+
+Saved: hawkes_intensity_AMZN.png
+Saved: hawkes_qqplot_AMZN.png
+
+=================================================================
+  Loading AAPL …
+=================================================================
+  Loading AAPL  2012-06-21 …
+
+  ── LOB Snapshot (AAPL) ──
+Saved: lob_snapshot_AAPL.png
+
+  ── Mid-price & Spread (AAPL) ──
+Saved: midprice_spread_AAPL.png
+
+  ── Event Breakdown (AAPL) ──
+Saved: event_breakdown_AAPL.png
+
+  ── Depth Heatmap (AAPL) ──
+Saved: depth_heatmap_AAPL.png
+
+  ── Stylised Facts (AAPL) ──
+Saved: stylised_facts_AAPL.png
+
+  ── VAR Memory Test (AAPL) ──
+
+============================================================
+  VAR Memory Test — AAPL  (bin = 1.0s)
+  Selected lag order : 10
+  AIC                : -58.84
+  If lag > 0 → market-order arrivals have memory (consistent with Hawkes).
+============================================================
+
+
+  ── Hawkes Process Fit (AAPL) ──
+
+──────────────────────────────────────────────────
+  Hawkes fit — AAPL price changes (power-law kernel)
+  μ (baseline)      = 0.72708  events/sec
+  α (scale)         = 0.02315
+  c (shift)         = 0.00010
+  p (power)         = 1.21052
+  Branching ratio   = 0.7645
+  → ~76.5% of events are triggered by previous events.
+──────────────────────────────────────────────────
+
+Saved: hawkes_intensity_AAPL.png
+Saved: hawkes_qqplot_AAPL.png
+
+=================================================================
+  Loading GOOG …
+=================================================================
+  Loading GOOG  2012-06-21 …
+
+  ── LOB Snapshot (GOOG) ──
+Saved: lob_snapshot_GOOG.png
+
+  ── Mid-price & Spread (GOOG) ──
+Saved: midprice_spread_GOOG.png
+
+  ── Event Breakdown (GOOG) ──
+Saved: event_breakdown_GOOG.png
+
+  ── Depth Heatmap (GOOG) ──
+Saved: depth_heatmap_GOOG.png
+
+  ── Stylised Facts (GOOG) ──
+Saved: stylised_facts_GOOG.png
+
+  ── VAR Memory Test (GOOG) ──
+
+============================================================
+  VAR Memory Test — GOOG  (bin = 1.0s)
+  Selected lag order : 10
+  AIC                : -63.72
+  If lag > 0 → market-order arrivals have memory (consistent with Hawkes).
+============================================================
+
+
+  ── Hawkes Process Fit (GOOG) ──
+
+──────────────────────────────────────────────────
+  Hawkes fit — GOOG price changes (power-law kernel)
+  μ (baseline)      = 0.26674  events/sec
+  α (scale)         = 0.02098
+  c (shift)         = 0.00010
+  p (power)         = 1.24181
+  Branching ratio   = 0.8045
+  → ~80.4% of events are triggered by previous events.
+──────────────────────────────────────────────────
+
+Saved: hawkes_intensity_GOOG.png
+Saved: hawkes_qqplot_GOOG.png
+
+=================================================================
+  Loading MSFT …
+=================================================================
+  Loading MSFT  2012-06-21 …
+
+  ── LOB Snapshot (MSFT) ──
+Saved: lob_snapshot_MSFT.png
+
+  ── Mid-price & Spread (MSFT) ──
+Saved: midprice_spread_MSFT.png
+
+  ── Event Breakdown (MSFT) ──
+Saved: event_breakdown_MSFT.png
+
+  ── Depth Heatmap (MSFT) ──
+Saved: depth_heatmap_MSFT.png
+
+  ── Stylised Facts (MSFT) ──
+Saved: stylised_facts_MSFT.png
+
+  ── VAR Memory Test (MSFT) ──
+
+============================================================
+  VAR Memory Test — MSFT  (bin = 1.0s)
+  Selected lag order : 10
+  AIC                : -54.20
+  If lag > 0 → market-order arrivals have memory (consistent with Hawkes).
+============================================================
+
+
+  ── Hawkes Process Fit (MSFT) ──
+
+──────────────────────────────────────────────────
+  Hawkes fit — MSFT price changes (power-law kernel)
+  μ (baseline)      = 0.04767  events/sec
+  α (scale)         = 0.00172
+  c (shift)         = 0.00044
+  p (power)         = 1.71249
+  Branching ratio   = 0.5942
+  → ~59.4% of events are triggered by previous events.
+──────────────────────────────────────────────────
+
+Saved: hawkes_intensity_MSFT.png
+Saved: hawkes_qqplot_MSFT.png
+
+=================================================================
+  Loading INTC …
+=================================================================
+  Loading INTC  2012-06-21 …
+
+  ── LOB Snapshot (INTC) ──
+Saved: lob_snapshot_INTC.png
+
+  ── Mid-price & Spread (INTC) ──
+Saved: midprice_spread_INTC.png
+
+  ── Event Breakdown (INTC) ──
+Saved: event_breakdown_INTC.png
+
+  ── Depth Heatmap (INTC) ──
+Saved: depth_heatmap_INTC.png
+
+  ── Stylised Facts (INTC) ──
+Saved: stylised_facts_INTC.png
+
+  ── VAR Memory Test (INTC) ──
+
+============================================================
+  VAR Memory Test — INTC  (bin = 1.0s)
+  Selected lag order : 9
+  AIC                : -55.51
+  If lag > 0 → market-order arrivals have memory (consistent with Hawkes).
+============================================================
+
+
+  ── Hawkes Process Fit (INTC) ──
+
+──────────────────────────────────────────────────
+  Hawkes fit — INTC price changes (power-law kernel)
+  μ (baseline)      = 0.03222  events/sec
+  α (scale)         = 0.00784
+  c (shift)         = 0.00035
+  p (power)         = 1.44633
+  Branching ratio   = 0.6102
+  → ~61.0% of events are triggered by previous events.
+──────────────────────────────────────────────────
