@@ -725,7 +725,7 @@ def compute_multivariate_branching_ratio(alpha, beta):
     return float(np.real(rho)), M, eigvals
 
 
-def compute_4d_residuals(Ts, mu, alpha, beta, dim, n_steps=50):
+def compute_4d_residuals(Ts, mu, alpha, beta, dim, n_steps=25):
     """
     Compute time-changed residual increments for dimension `dim`
     in a 4D Hawkes model using simple numerical integration.
@@ -751,6 +751,81 @@ def compute_4d_residuals(Ts, mu, alpha, beta, dim, n_steps=50):
 
     return np.array(residuals)
 
+def plot_residual_qqplot_4d(
+    Ts,
+    mu,
+    alpha,
+    beta,
+    ticker,
+    max_events_per_dim=1500,
+    n_steps=25
+):
+    """
+    4D Hawkes goodness-of-fit via per-dimension QQ plots against Exp(1).
+
+    Because full-sample QQ plots can be extremely slow for large datasets,
+    this function uses at most `max_events_per_dim` events from each dimension.
+    """
+
+    dim_names = ["limit buy", "limit sell", "market buy", "market sell"]
+
+    # Subsample for speed
+    Ts_small = []
+    for T in Ts:
+        T = np.sort(np.asarray(T, dtype=float))
+        if len(T) > max_events_per_dim:
+            Ts_small.append(T[:max_events_per_dim])
+        else:
+            Ts_small.append(T)
+
+    fig, axes = plt.subplots(2, 2, figsize=(10, 8))
+    axes = axes.flatten()
+
+    for dim, ax in enumerate(axes):
+        print(f"Computing 4D QQ residuals for dim {dim} ({dim_names[dim]}) ...")
+
+        resids = compute_4d_residuals(
+            Ts_small, mu, alpha, beta, dim, n_steps=n_steps
+        )
+
+        if len(resids) < 10:
+            ax.text(0.5, 0.5, "Too few residuals", ha="center", va="center")
+            ax.set_title(dim_names[dim])
+            ax.set_xlabel("Theoretical Exp(1) quantiles")
+            ax.set_ylabel("Empirical quantiles")
+            continue
+
+        quantiles_emp = np.sort(resids)
+        quantiles_th = -np.log(
+            1 - np.linspace(0.01, 0.99, len(quantiles_emp))
+        )
+
+        ax.plot(
+            quantiles_th,
+            quantiles_emp,
+            ".",
+            alpha=0.5,
+            ms=3
+        )
+
+        lim = max(quantiles_th.max(), quantiles_emp.max())
+        ax.plot([0, lim], [0, lim], "r--", lw=1.2)
+
+        ax.set_title(dim_names[dim])
+        ax.set_xlabel("Theoretical Exp(1) quantiles")
+        ax.set_ylabel("Empirical quantiles")
+        ax.grid(True, alpha=0.3)
+
+    fig.suptitle(
+        f"{ticker} — 4D Hawkes residual QQ plots",
+        fontweight="bold"
+    )
+    plt.tight_layout()
+
+    fname = f"hawkes_qq_4d_{ticker}.png"
+    plt.savefig(fname, dpi=120, bbox_inches="tight")
+    plt.show()
+    print(f"Saved: {fname}")
 
 def plot_branching_matrix(M, ticker, dim_names=None):
     if dim_names is None:
@@ -838,6 +913,8 @@ def run_pipeline(tickers=None, start=START_DATE, end=END_DATE, data_path=DATA_PA
                 if fit4d is not None:
                     hawkes_params[ticker] = fit4d
                     plot_branching_matrix(fit4d["branching_matrix"], ticker)
+                    Ts_small = [T[:2000] for T in Ts]
+                    plot_residual_qqplot_4d(Ts_small, fit4d["mu"], fit4d["alpha"], fit4d["beta"], ticker)
             else:
                 print(f"  ⚠  Not enough events in at least one dimension for 4D fit ({ticker}).")
         else:
